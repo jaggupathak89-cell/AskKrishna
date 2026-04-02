@@ -1,0 +1,48 @@
+{
+  "entities": {
+    "shloka": {
+      "title": "Bhagavad Gita Shloka",
+      "description": "A single verse from the Bhagavad Gita with its translation and meaning.",
+      "type": "object",
+      "properties": {
+        "chapter": { "type": "integer", "description": "Chapter number (1-18)" },
+        "shloka_number": { "type": "integer", "description": "Shloka number within the chapter" },
+        "sanskrit": { "type": "string", "description": "Original Sanskrit text" },
+        "translation": { "type": "string", "description": "English translation" },
+        "meaning": { "type": "string", "description": "Simple explanation" },
+        "tags": { "type": "array", "items": { "type": "string" }, "description": "Topics like Stress, Karma, etc." }
+      },
+      "required": ["chapter", "shloka_number", "sanskrit", "translation", "meaning"]
+    },
+    "conversation": {
+      "title": "User Conversation",
+      "description": "A chat session between the user and the AskKrishna AI.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The UID of the user" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "messages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "role": { "type": "string", "enum": ["user", "assistant"] },
+              "content": { "type": "string" },
+              "shlokas": { "type": "array", "items": { "$ref": "shloka" } }
+            }
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "/shlokas": {
+      "schema": "shloka",
+      "description": "Collection of all 700 Bhagavad Gita shlokas."
+    },
+    "/conversations/{conversationId}": {
+      "schema": "conversation",
+      "description": "User chat sessions."
+    }
+  }
+}
